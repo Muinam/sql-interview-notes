@@ -4,7 +4,6 @@ These notes are made from my practice files: `DDL.sql`, `DML.sql`, `DQL.sql`, `j
 The files `aggregation.sql`, `subquery.sql`, `union.sql` and `sql_window_function.sql` were empty, so their sections below use standard SQL notes with my own tables.
 
 **Practice database (e-commerce):** `departments`, `employess`, `categories`, `products`, `customers`, `orders`, `order_items`, `payments`.
-> Note: my employee table is spelled `employess` (typo) in the files. Queries below keep that spelling so they run as-is.
 
 ---
 
@@ -20,8 +19,6 @@ The files `aggregation.sql`, `subquery.sql`, `union.sql` and `sql_window_functio
 8. [UNION](#8-union)
 9. [Window Functions](#9-window-functions)
 10. [Interview Answer Cheat Sheet](#10-interview-answer-cheat-sheet)
-11. [Mistakes Found in My Practice Files](#11-mistakes-found-in-my-practice-files)
-
 ---
 
 ## 1. SQL Categories at a Glance
@@ -534,20 +531,3 @@ Short, correct one-line answers.
 | BETWEEN inclusive? | Yes, both ends are included. |
 | LIKE vs ILIKE? | LIKE is case-sensitive in PostgreSQL. ILIKE ignores case. |
 | What is a constraint? | A rule on a column to keep data valid (NOT NULL, UNIQUE, CHECK, etc.). |
-
----
-
-## 11. Mistakes Found in My Practice Files
-
-Check these before the interview, so I do not repeat them in answers.
-
-1. **Comment on `SERIAL`** says it makes values unique and not null. Correct: `SERIAL` = auto-increment. `PRIMARY KEY` gives unique + not null.
-2. **`JOIN employess ON employess = orders`** in `join.sql` is invalid. Correct: `ON e.employee_id = o.employee_id`.
-3. **"Orders not paid" query** uses `LEFT JOIN ... WHERE p.status IN ('failed','refund')`. That finds orders with failed or refunded payments, not orders without any payment. For no payment at all use `WHERE p.payment_id IS NULL`.
-4. **"Customers with no order" query** uses `WHERE status IS NULL`. Better to check the key: `WHERE o.order_id IS NULL`. It also avoids confusion with the `status` column.
-5. **`ALTER TABLE student ADD COLUMN gardene ... NOT NULL`** (no default) fails if the table already has rows. Add a `DEFAULT`. Also the name is probably meant to be `grade`.
-6. **`revision.sql`**: `SELECT * from classes` is missing a semicolon before `CREATE TABLE student`, and the `INSERT INTO classes` has none either. Always end statements with `;`.
-7. **`UPDATE products SET is_active = FALSE;`** and **`DELETE FROM departments;`** have no `WHERE`, so they affect all rows. Fine for practice, dangerous on real data.
-8. **`classes.Classes_name VARCHAR(10)`** stores the numbers 8 to 12 as text. A number type or a clear text label would be cleaner.
-9. **`student.phone INT`** is a bad type for phone numbers (leading zeros are lost, and big numbers overflow). Use `VARCHAR`.
-10. **Table name typo** `employess` should be `employees`.
